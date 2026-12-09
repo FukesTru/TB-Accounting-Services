@@ -167,6 +167,23 @@
     html.classList.add('show-fabs');
   }
 
+  /* Long lists on phones show their first items; the button shows the rest (the CSS only collapses on phones) */
+  d.querySelectorAll('.more-toggle[aria-controls]').forEach(function (btn) {
+    var list = d.getElementById(btn.getAttribute('aria-controls'));
+    var label = btn.querySelector('span');
+    if (!list || !label) return;
+    var more = label.textContent;
+    var less = btn.getAttribute('data-less') || more;
+    list.classList.add('is-collapsed');
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      list.classList.toggle('is-collapsed', !open);
+      label.textContent = open ? less : more;
+    });
+  });
+
   /* Scroll movement: sections settle into place as they come into view */
   if (!reduce && 'IntersectionObserver' in window) {
     var items = d.querySelectorAll('[data-reveal]');

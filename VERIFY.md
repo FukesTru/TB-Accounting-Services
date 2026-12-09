@@ -196,3 +196,13 @@ Robert reviewed the site and asked for it to show a national and international, 
 ### Open question
 
 82. **Your tax division subsidiary** (item 4) is still not on the site. Robert's review did not mention it. Please tell us its name and how it should appear, or confirm it should stay off the site.
+
+## Round 4b (December 2026): fixes from the preview check
+
+No facts changed in this round. These are layout fixes; please check them on a phone.
+
+83. **Phone menu and the chat bubble.** While the phone menu is open, the chat button and its welcome bubble are hidden, so they never cover a menu link, even with Services, Industries and Service Areas all expanded. They come back as soon as the menu closes. Tested with a stand-in for the chat widget, because the real one does not load in our test setup: please open the menu on a phone with the live chat showing and confirm.
+84. **Shorter heroes on phones.** Every page's opening section on a phone now ends just after its two buttons, instead of filling the whole first screen. On the About page this removes a band of about 420px of empty space. The two buttons still sit above the area where the chat bubble opens; on the first screen the bubble may now sit over the start of the next paragraph until it is closed. Desktop is unchanged.
+85. **Shorter home page on phones.** About 1,500px shorter, with nothing removed: less space between and inside the sections, more compact industry tiles and cards, and the 9 "Situations we are often brought in for" now show the first 4 with a "Show all 9 situations" button (all 9 always show on tablets and desktops).
+86. **About page search description** shortened to 154 characters: "TB Accounting Services is a partner-led accounting and advisory firm with 16 professionals, serving clients across the US and abroad. Call (408) 898-1701." Same meaning as before.
+87. **Lists that end on an odd item (desktop).** On the construction page, "Selling or buying a company" now uses the whole width of its row, with its link on the right, instead of looking alone in the left column. The same layout applies to the last item of the same kind of list on the manufacturing, SaaS, real estate, professional services and restaurants pages, and on Financial Strategy.

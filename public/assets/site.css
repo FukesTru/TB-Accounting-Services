@@ -979,3 +979,67 @@ html.js.show-fabs.contact-in-view .mobile-bar { opacity: 0; visibility: hidden; 
 
 /* Revision 4: an odd number of rows ends on a full-width row, not a lone half */
 @media (min-width: 900px) { .rows > .row:last-child:nth-child(odd) { grid-column: 1 / -1; } .rows > .row:last-child:nth-child(odd) p { max-width: 62ch; } }
+
+/* ===== Round 4b ===== */
+/* Phone menu open: the chat widget and its welcome bubble are hidden, so they can never cover a menu link.
+   Anything a third-party script adds to the page body is hidden with it; all of it returns when the menu closes. */
+html.menu-open chat-widget,
+html.menu-open [id^="lc_text-widget"],
+html.menu-open [class*="lc_text-widget"],
+html.menu-open body > :not(.intro-overlay):not(.skip-link):not(.site-header):not(main):not(.final-cta):not(.site-footer):not(.mobile-bar):not(script):not(noscript):not(style):not(link) { display: none !important; }
+
+/* Phone and tablet heroes end shortly after their buttons: no forced full-screen height and no empty band under the buttons */
+@media (max-width: 959px) {
+  .hero2-main { min-height: 0; padding-bottom: 24px; }
+  .hero2-layout--solo .hero2-main { justify-content: flex-start; padding-bottom: 40px; }
+}
+
+/* Long lists on phones show their first items, with a button for the rest */
+.more-toggle { display: none; }
+.more-toggle + .inline-cta { margin-top: 32px; }
+@media (max-width: 767px) {
+  .more-toggle:not([hidden]) { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; padding: 0 18px; border: var(--border); border-radius: 999px; background: var(--white); color: var(--blue); font: inherit; font-size: 0.9375rem; font-weight: 600; cursor: pointer; }
+  .more-toggle .icon { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+  .more-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
+  .more-toggle + .inline-cta { margin-top: 20px; }
+  .pain-grid.is-collapsed > li:nth-child(n+5) { display: none; }
+}
+
+/* Home on phones: the same content with less space between and inside the sections */
+@media (max-width: 767px) {
+  .page-home { --section: 36px; --gap: 12px; }
+  .page-home .section-head { margin-bottom: 16px; }
+  .page-home .split { gap: 24px; }
+  .page-home .final-cta { padding: 36px 0; }
+  .page-home .inline-cta { margin-top: 20px; }
+  .page-home .scale-line { margin-bottom: 16px; }
+  .page-home .scale-note { margin-top: 16px; font-size: 1rem; }
+  .page-home .cards .card:not(.card--media) { padding: 14px 16px; }
+  .page-home .cards .card:not(.card--media) > p { margin-top: 6px; }
+  .page-home .link-list { margin-top: 2px; }
+  .page-home .tag { margin-bottom: 12px; }
+  .page-home .card--feature .check-list { gap: 6px; margin-top: 8px; }
+  .page-home .ind-tiles { gap: 8px; }
+  .page-home .ind-tiles a { flex-direction: row; align-items: center; gap: 10px; padding: 10px 12px; font-size: 0.9375rem; }
+  .page-home .ind-tiles .icon-badge { flex: none; width: 34px; height: 34px; }
+  .page-home .ind-more { margin-top: 12px; }
+  .page-home .owner-card { padding: 20px; }
+  .page-home .owner-card .owner-name { font-size: 1.5rem; }
+  .page-home .owner-card p { margin-top: 10px; }
+  .page-home .owner-card .owner-role { margin-top: 6px; }
+  .page-home .pills { gap: 8px; }
+  .page-home .pills li { padding: 8px 14px; }
+  .page-home .pain-grid { gap: 8px; }
+  .page-home .pain-grid li { padding: 12px 14px; }
+  .page-home .pain-grid li::before { margin-top: 7px; }
+  .page-home .steps:not(.steps--line) { gap: 8px; }
+  .page-home .faq summary { padding: 14px 0; }
+}
+
+/* Desktop: a list that ends on an odd item lets that item use the whole row, with its link on the right */
+@media (min-width: 900px) {
+  .rows > .row:last-child:nth-child(odd) > div { flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 48px; align-items: center; }
+  .rows > .row:last-child:nth-child(odd) > div > * { grid-column: 1; }
+  .rows > .row:last-child:nth-child(odd) > div > .text-link { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
+  .rows > .row:last-child:nth-child(odd) p { max-width: none; }
+}
