@@ -14,7 +14,7 @@
     var href = a.getAttribute('href');
     if (href === path) a.setAttribute('aria-current', 'page');
   });
-  /* A dropdown's top item is marked when you are on one of its pages (Services or Service Areas) */
+  /* A dropdown's top item is marked when you are on one of its pages (Services, Industries or Service Areas) */
   d.querySelectorAll('.nav-list .has-sub').forEach(function (li) {
     var top = li.querySelector('a');
     var href = top && top.getAttribute('href');
@@ -36,29 +36,75 @@
     desktop.addEventListener && desktop.addEventListener('change', function (e) { if (e.matches) setMenu(false); });
   }
 
-  /* Submenus (desktop dropdown and mobile services list) */
-  d.querySelectorAll('.sub-toggle').forEach(function (btn) {
-    btn.addEventListener('click', function (e) {
+  /* Desktop dropdowns (Services, Industries, Service Areas): open on hover, on keyboard focus or with the
+     arrow button (Enter or Space). Escape closes the open one. aria-expanded always says whether the panel shows. */
+  var dropdowns = d.querySelectorAll('.nav-list .has-sub');
+  function isShown(li) {
+    if (li.classList.contains('is-dismissed')) return false;
+    return li.classList.contains('open') || li.matches(':hover') || li.matches(':focus-within');
+  }
+  function sync(li) {
+    var b = li.querySelector('.sub-toggle');
+    if (b) b.setAttribute('aria-expanded', isShown(li) ? 'true' : 'false');
+  }
+  function closeDropdown(li, dismiss) {
+    li.classList.remove('open');
+    li.classList.toggle('is-dismissed', !!dismiss);
+    sync(li);
+  }
+  dropdowns.forEach(function (li) {
+    var b = li.querySelector('.sub-toggle');
+    li.addEventListener('mouseenter', function () {
+      dropdowns.forEach(function (o) { if (o !== li && o.classList.contains('open')) closeDropdown(o, false); });
+      li.classList.remove('is-dismissed');
+      sync(li);
+    });
+    li.addEventListener('mouseleave', function () {
+      /* a panel closed with the arrow stays closed while the arrow keeps focus */
+      if (!li.contains(d.activeElement)) li.classList.remove('is-dismissed');
+      setTimeout(function () { sync(li); }, 0);
+    });
+    li.addEventListener('focusin', function () { sync(li); });
+    li.addEventListener('focusout', function (e) {
+      if (!li.contains(e.relatedTarget)) { li.classList.remove('open'); li.classList.remove('is-dismissed'); }
+      setTimeout(function () { sync(li); }, 0);
+    });
+    if (b) b.addEventListener('click', function (e) {
       e.stopPropagation();
-      var open = btn.getAttribute('aria-expanded') !== 'true';
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      var target = d.getElementById(btn.getAttribute('aria-controls'));
-      var li = btn.closest('li');
-      if (li) li.classList.toggle('open', open);
-      if (target && target.classList.contains('mobile-sub')) target.hidden = !open;
+      /* keyboard (Enter or Space) toggles what is on screen; a mouse click or tap pins the panel open,
+         or closes it if it was pinned, so a hover or a tap's hover never makes the first click close it */
+      var shown = e.detail === 0 ? isShown(li) : (li.classList.contains('open') && !li.classList.contains('is-dismissed'));
+      if (shown) { closeDropdown(li, true); return; }
+      dropdowns.forEach(function (o) { if (o !== li) closeDropdown(o, false); });
+      li.classList.remove('is-dismissed');
+      li.classList.add('open');
+      sync(li);
     });
   });
-  function closeDropdowns() {
-    d.querySelectorAll('.nav-list .has-sub.open').forEach(function (li) {
-      li.classList.remove('open');
-      var b = li.querySelector('.sub-toggle');
-      if (b) b.setAttribute('aria-expanded', 'false');
+
+  /* Phone menu: Services, Industries and Service Areas expand in place */
+  d.querySelectorAll('.mobile-sub-row .sub-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var target = d.getElementById(btn.getAttribute('aria-controls'));
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var li = btn.closest('li');
+      if (li) li.classList.toggle('open', open);
+      if (target) target.hidden = !open;
     });
-  }
+  });
+  function closeDropdowns() { dropdowns.forEach(function (li) { if (li.classList.contains('open')) closeDropdown(li, false); }); }
   d.addEventListener('click', function (e) { if (!e.target.closest('.has-sub')) closeDropdowns(); });
   d.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      closeDropdowns();
+      dropdowns.forEach(function (li) {
+        if (!isShown(li)) return;
+        var hadFocus = li.contains(d.activeElement);
+        closeDropdown(li, true);
+        var b = li.querySelector('.sub-toggle');
+        if (hadFocus && b) b.focus();
+      });
       if (toggle && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     }
   });

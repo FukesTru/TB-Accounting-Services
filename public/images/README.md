@@ -1,6 +1,6 @@
 # TB Accounting Services: website photos
 
-Every photo here is an AI-generated illustration made with Higgsfield (GPT Image 2.6, quality high, 2K, 16:9) for revision 3, November 2026. None shows the owner, staff, clients or the firm's real office, and the site never presents them that way. Every alt text starts with "Illustrative photo:".
+Every photo here is an AI-generated illustration made with Higgsfield (GPT Image 2.6, quality high, 2K, 16:9): 17 for revision 3 (November 2026) and 16 more for revision 4 (December 2026). None shows the firm's partners, staff, clients or real office, and the site never presents them that way. Every alt text starts with "Illustrative photo:".
 
 **Each photo is used on one page only.** `node tools/image-dupes.mjs public` checks this and must print OK.
 
@@ -10,7 +10,7 @@ Every result was checked before use for hands, faces, warped objects, readable o
 
 | Photo | Page | What it shows |
 | --- | --- | --- |
-| `home-downtown-desk` | `/` | An oak desk by a tall window with a closed laptop, cream folders and a mug, above a sunny downtown street with palm trees. (390 KB) |
+| `home-downtown-desk` | `/contact/` (moved from `/` in revision 4) | An oak desk by a tall window with a closed laptop, cream folders and a mug, above a sunny downtown street with palm trees. (390 KB) |
 | `about-work-table` | `/about/` | A small round table with 2 chairs, paper folders and coffee cups on a stucco terrace beside a potted olive tree. (362 KB) |
 | `services-overview` | `/services/` | An office shelf of box binders with blank spines, a wire in-tray and a trailing plant in light through wooden blinds. (361 KB) |
 | `svc-bookkeeping` | `/services/bookkeeping-accounting/` | A tray of sorted receipts beside an open paper ledger and a calculator on a light oak desk. (365 KB) |
@@ -27,6 +27,29 @@ Every result was checked before use for hands, faces, warped objects, readable o
 | `area-sunnyvale` | `/service-areas/sunnyvale-ca/` | A small historic downtown block of low brick and stucco storefronts with awnings and string lights. (385 KB) |
 | `area-milpitas` | `/service-areas/milpitas-ca/` | A light-industrial business park with roll-up doors and work trucks below green spring foothills. (389 KB) |
 | `area-campbell` | `/service-areas/campbell-ca/` | A small-town main street with low shops, shade trees and café chairs on the sidewalk. (374 KB) |
+
+## Revision 4 photos (December 2026)
+
+Same model and settings, same checks, plus: no people, no readable text or labels, laptops closed or turned away. 15 of 16 passed on the first generation. `ind-nonprofits` was generated twice: the first version had made-up label text on the boxes.
+
+| Photo | Page | What it shows |
+| --- | --- | --- |
+| `home-firm-hero` | `/` | A bright meeting room with a long oval table, empty chairs, closed notebooks and water glasses, with tall windows over low brick buildings. (316 KB) |
+| `svc-strategy` | `/services/financial-strategy/` | A wooden drafting table by a window with rolled blank paper, a closed notebook, a pencil and a metal ruler. (268 KB) |
+| `svc-tax-advisory` | `/services/tax-advisory/` | A home office desk with a closed manila folder, a desk lamp, a mug, a closed laptop and a blank wall calendar. (240 KB) |
+| `svc-litigation` | `/services/litigation-support/` | The stone steps and tall columns of a civic courthouse seen from a low angle against a clear sky. (392 KB) |
+| `svc-sale-acquisition` | `/services/sale-and-acquisition-support/` | Boxed records and folders on a counter in an emptied small shop, with the door open to a tree-lined street. (240 KB) |
+| `ind-overview` | `/industries/` | A low brick office building, a plain shopfront with a blank awning and a fenced yard with stacked lumber in morning light. (396 KB) |
+| `ind-construction` | `/industries/construction/` | A wood-framed house under construction at golden hour, with stacked plywood, a lumber pile and a closed toolbox on a dirt lot. (372 KB) |
+| `ind-manufacturing` | `/industries/manufacturing/` | A workshop metal workbench with machined parts set out in rows, wooden crates and a milling machine under clerestory daylight. (324 KB) |
+| `ind-nonprofits` | `/industries/nonprofits/` | A community hall with folding tables, taped cardboard boxes, folded blankets and towels, and stacked chairs under high windows. (316 KB) |
+| `ind-saas` | `/industries/saas/` | An open-plan office with a long row of empty desks, plants and closed laptops in low afternoon light. (296 KB) |
+| `ind-real-estate` | `/industries/real-estate/` | A street of stucco homes with tile roofs, palm trees and a mid-size apartment building in clear spring light. (384 KB) |
+| `ind-legal` | `/industries/legal-and-law-firms/` | A wood-paneled corridor with a wooden bench, a door with frosted glass and a tall potted palm in window light. (284 KB) |
+| `ind-professional` | `/industries/professional-services/` | An empty co-working lounge with a long communal table, pendant lamps, a coffee station and plants in morning light. (340 KB) |
+| `ind-restaurants` | `/industries/restaurants/` | A restaurant dining room before opening, with wooden tables, folded cloth napkins, glasses and bentwood chairs by large windows. (388 KB) |
+| `area-nationwide` | `/service-areas/nationwide/` | A long straight highway across dry golden plains toward distant mountains under a wide sky. (328 KB) |
+| `area-international` | `/service-areas/international/` | A quiet harbor at dawn with moored wooden boats, a stone quay and low hills. (276 KB) |
 
 The first-build photos (glossy desks, laptops and monitors with made-up charts, a snowy window) were deleted in revision 3.
 
