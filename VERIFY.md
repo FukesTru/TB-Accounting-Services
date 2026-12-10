@@ -206,3 +206,16 @@ No facts changed in this round. These are layout fixes; please check them on a p
 85. **Shorter home page on phones.** About 1,500px shorter, with nothing removed: less space between and inside the sections, more compact industry tiles and cards, and the 9 "Situations we are often brought in for" now show the first 4 with a "Show all 9 situations" button (all 9 always show on tablets and desktops).
 86. **About page search description** shortened to 154 characters: "TB Accounting Services is a partner-led accounting and advisory firm with 16 professionals, serving clients across the US and abroad. Call (408) 898-1701." Same meaning as before.
 87. **Lists that end on an odd item (desktop).** On the construction page, "Selling or buying a company" now uses the whole width of its row, with its link on the right, instead of looking alone in the left column. The same layout applies to the last item of the same kind of list on the manufacturing, SaaS, real estate, professional services and restaurants pages, and on Financial Strategy.
+
+## Round 5 (December 2026): local city pages removed
+
+The firm works nationwide and internationally, so the five local city pages were removed. Please confirm.
+
+88. **Pages removed:** San Jose, CA (`/service-areas/san-jose-ca/`), Santa Clara, CA (`/service-areas/santa-clara-ca/`), Sunnyvale, CA (`/service-areas/sunnyvale-ca/`), Milpitas, CA (`/service-areas/milpitas-ca/`) and Campbell, CA (`/service-areas/campbell-ca/`).
+89. **Redirects.** Each of those five addresses, with or without the final slash, now sends visitors and search engines permanently to the United States page (`/service-areas/nationwide/`).
+90. **Content that left with them** (it is no longer anywhere on the site; tell us if any of it should come back on another page):
+    - San Jose page: the band "Financial help for matters in the downtown San Jose courts" (the county's Superior Court and a U.S. District Court courthouse for the Northern District of California in downtown San Jose, a short walk from the office), its FAQ "Can attorneys with cases in the downtown courts work with you?", and the neighborhood list "from Downtown and Japantown to Willow Glen, the Rose Garden, Berryessa, Evergreen and Almaden".
+    - Sunnyvale page: the band "The state agencies a California business deals with" and its FAQ "Which state tax agencies does a Sunnyvale business deal with?".
+    - Santa Clara page: the band "When a growing company needs a controller vs a CFO". Milpitas page: "Tracking costs by job or product line". Campbell page: "What a trustee should keep, and why accountings are prepared". Similar material remains on the Controller Services ("Controller or CFO: the difference"), Construction, Manufacturing and Trust Accounting pages.
+91. **Service Areas page and menu.** The "San Jose and nearby" band and the sentence about working with businesses in the neighboring Santa Clara County cities are gone. The menu and footer show United States (Nationwide), International and All service areas. The headquarters address in San Jose is unchanged everywhere.
+92. **Industry pages.** Construction, Manufacturing and Real Estate used to point to "Accounting in Milpitas, CA". They now read, for example, "Construction companies across the United States and abroad: Accounting nationwide".

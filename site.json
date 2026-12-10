@@ -36,7 +36,7 @@
   "hours": "Monday to Friday 9 AM to 7 PM; Saturday and Sunday closed (from the Office Hours on the current site contact page, client to confirm)",
   "areas_served": [
     "Headquartered in San Jose, CA. Clients across the United States and internationally (Mexico, Portugal, the Cayman Islands, Hong Kong, Australia and several other countries), remotely in real time or in person when needed.",
-    "Pages: /service-areas/nationwide/ and /service-areas/international/, plus 5 nearby city pages (San Jose, Santa Clara, Sunnyvale, Milpitas, Campbell) under /service-areas/."
+    "Pages: /service-areas/ (overview), /service-areas/nationwide/ and /service-areas/international/."
   ],
   "services": [
     "Bookkeeping & Accounting",
@@ -168,28 +168,28 @@
     },
     {
       "file": "images/area-san-jose.jpg",
-      "page": "/service-areas/san-jose-ca/",
-      "note": "AI-generated illustration (Higgsfield GPT Image 2.6), used on /service-areas/san-jose-ca/ only. Not the firm's partners, staff, office or clients. A downtown street with light-rail tracks, tall palms and mid-rise buildings in late afternoon sun. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
+      "page": "",
+      "note": "Unused (city page removed in R5). AI-generated illustration (Higgsfield GPT Image 2.6), was used on /service-areas/san-jose-ca/ only until revision 5. Not the firm's partners, staff, office or clients. A downtown street with light-rail tracks, tall palms and mid-rise buildings in late afternoon sun. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
     },
     {
       "file": "images/area-santa-clara.jpg",
-      "page": "/service-areas/santa-clara-ca/",
-      "note": "AI-generated illustration (Higgsfield GPT Image 2.6), used on /service-areas/santa-clara-ca/ only. Not the firm's partners, staff, office or clients. A mission-style arcade of white stucco arches and terracotta roof tiles with olive trees. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
+      "page": "",
+      "note": "Unused (city page removed in R5). AI-generated illustration (Higgsfield GPT Image 2.6), was used on /service-areas/santa-clara-ca/ only until revision 5. Not the firm's partners, staff, office or clients. A mission-style arcade of white stucco arches and terracotta roof tiles with olive trees. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
     },
     {
       "file": "images/area-sunnyvale.jpg",
-      "page": "/service-areas/sunnyvale-ca/",
-      "note": "AI-generated illustration (Higgsfield GPT Image 2.6), used on /service-areas/sunnyvale-ca/ only. Not the firm's partners, staff, office or clients. A small historic downtown block of low brick and stucco storefronts with awnings and string lights. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
+      "page": "",
+      "note": "Unused (city page removed in R5). AI-generated illustration (Higgsfield GPT Image 2.6), was used on /service-areas/sunnyvale-ca/ only until revision 5. Not the firm's partners, staff, office or clients. A small historic downtown block of low brick and stucco storefronts with awnings and string lights. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
     },
     {
       "file": "images/area-milpitas.jpg",
-      "page": "/service-areas/milpitas-ca/",
-      "note": "AI-generated illustration (Higgsfield GPT Image 2.6), used on /service-areas/milpitas-ca/ only. Not the firm's partners, staff, office or clients. A light-industrial business park with roll-up doors and work trucks below green spring foothills. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
+      "page": "",
+      "note": "Unused (city page removed in R5). AI-generated illustration (Higgsfield GPT Image 2.6), was used on /service-areas/milpitas-ca/ only until revision 5. Not the firm's partners, staff, office or clients. A light-industrial business park with roll-up doors and work trucks below green spring foothills. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
     },
     {
       "file": "images/area-campbell.jpg",
-      "page": "/service-areas/campbell-ca/",
-      "note": "AI-generated illustration (Higgsfield GPT Image 2.6), used on /service-areas/campbell-ca/ only. Not the firm's partners, staff, office or clients. A small-town main street with low shops, shade trees and café chairs on the sidewalk. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
+      "page": "",
+      "note": "Unused (city page removed in R5). AI-generated illustration (Higgsfield GPT Image 2.6), was used on /service-areas/campbell-ca/ only until revision 5. Not the firm's partners, staff, office or clients. A small-town main street with low shops, shade trees and café chairs on the sidewalk. WebP copies at 800, 1280 and 1920px wide and an 800px JPG sit beside it."
     },
     {
       "file": "images/home-firm-hero.jpg",

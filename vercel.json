@@ -116,6 +116,56 @@
       "source": "/category/:path*",
       "destination": "/services/",
       "permanent": true
+    },
+    {
+      "source": "/service-areas/san-jose-ca",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/san-jose-ca/",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/santa-clara-ca",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/santa-clara-ca/",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/sunnyvale-ca",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/sunnyvale-ca/",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/milpitas-ca",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/milpitas-ca/",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/campbell-ca",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
+    },
+    {
+      "source": "/service-areas/campbell-ca/",
+      "destination": "/service-areas/nationwide/",
+      "permanent": true
     }
   ]
 }

@@ -1043,3 +1043,6 @@ html.menu-open body > :not(.intro-overlay):not(.skip-link):not(.site-header):not
   .rows > .row:last-child:nth-child(odd) > div > .text-link { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   .rows > .row:last-child:nth-child(odd) p { max-width: none; }
 }
+
+/* ===== Revision 5: Service Areas dropdown is a single short list (United States, International, All service areas) ===== */
+.sub--areas { min-width: 240px; padding: 14px; }

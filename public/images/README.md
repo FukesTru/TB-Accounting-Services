@@ -22,11 +22,11 @@ Every result was checked before use for hands, faces, warped objects, readable o
 | `svc-investigations` | `/services/financial-investigations/` | Banker's boxes and fanned manila folders on a long table in a plain records room under a skylight. (290 KB) |
 | `svc-expert-witness` | `/services/expert-witness-services/` | An empty wood-panelled conference room with a closed binder, a legal pad and a glass of water. (267 KB) |
 | `area-overview` | `/service-areas/` | The santa clara valley at golden hour, a low-rise city grid and rows of trees below dry golden foothills. (372 KB) |
-| `area-san-jose` | `/service-areas/san-jose-ca/` | A downtown street with light-rail tracks, tall palms and mid-rise buildings in late afternoon sun. (383 KB) |
-| `area-santa-clara` | `/service-areas/santa-clara-ca/` | A mission-style arcade of white stucco arches and terracotta roof tiles with olive trees. (372 KB) |
-| `area-sunnyvale` | `/service-areas/sunnyvale-ca/` | A small historic downtown block of low brick and stucco storefronts with awnings and string lights. (385 KB) |
-| `area-milpitas` | `/service-areas/milpitas-ca/` | A light-industrial business park with roll-up doors and work trucks below green spring foothills. (389 KB) |
-| `area-campbell` | `/service-areas/campbell-ca/` | A small-town main street with low shops, shade trees and café chairs on the sidewalk. (374 KB) |
+| `area-san-jose` | unused (city page removed in R5); was the San Jose city page | A downtown street with light-rail tracks, tall palms and mid-rise buildings in late afternoon sun. (383 KB) |
+| `area-santa-clara` | unused (city page removed in R5); was the Santa Clara city page | A mission-style arcade of white stucco arches and terracotta roof tiles with olive trees. (372 KB) |
+| `area-sunnyvale` | unused (city page removed in R5); was the Sunnyvale city page | A small historic downtown block of low brick and stucco storefronts with awnings and string lights. (385 KB) |
+| `area-milpitas` | unused (city page removed in R5); was the Milpitas city page | A light-industrial business park with roll-up doors and work trucks below green spring foothills. (389 KB) |
+| `area-campbell` | unused (city page removed in R5); was the Campbell city page | A small-town main street with low shops, shade trees and café chairs on the sidewalk. (374 KB) |
 
 ## Revision 4 photos (December 2026)
 
