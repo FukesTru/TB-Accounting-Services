@@ -6,10 +6,12 @@
 (function () {
   var html = document.documentElement;
   html.classList.add('js');
+  /* hx-go starts the home page headline animation: right away, or as the opening animation fades out */
+  var go = function () { html.classList.add('hx-go'); };
   try {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return go();
     try {
-      if (window.sessionStorage.getItem('tb-intro-seen') === '1') return;
+      if (window.sessionStorage.getItem('tb-intro-seen') === '1') return go();
       window.sessionStorage.setItem('tb-intro-seen', '1');
     } catch (e) { /* storage blocked: still play once for this page view */ }
     html.classList.add('intro');
@@ -18,17 +20,21 @@
     var finish = function () {
       if (finished) return;
       finished = true;
+      go();
       html.classList.remove('intro', 'intro-skip');
       events.forEach(function (ev) { document.removeEventListener(ev, skip, true); });
     };
     var skip = function () {
       if (finished) return;
       html.classList.add('intro-skip');
+      go();
       setTimeout(finish, 260);
     };
     events.forEach(function (ev) { document.addEventListener(ev, skip, { capture: true, passive: true }); });
+    setTimeout(go, 1850);
     setTimeout(finish, 2600);
   } catch (e) {
+    go();
     html.classList.remove('intro');
   }
 })();

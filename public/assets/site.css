@@ -1187,3 +1187,28 @@ h1, h2 { letter-spacing: -0.015em; }
 }
 .hero-media::after { display: none !important; }
 .hero-media .media { border-bottom: 3px solid var(--gold); }
+
+/* Revision 6.1: home headline reveal. Lines rise into place, the gold phrase gets an underline sweep,
+   the photo settles in. Starts when intro.js adds .hx-go (after the opening animation, or at once).
+   Without JS everything is simply visible; reduced motion skips straight to the end state. */
+.hx { overflow: hidden; }
+.hx h1.hx-h1 { max-width: none; letter-spacing: -.01em; }
+.hx-h1 .ln { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.hx-h1 .ln > span { display: block; }
+.hx-h1 em { font-style: normal; color: var(--gold-light); background: linear-gradient(var(--gold), var(--gold)) no-repeat 0 92% / 100% 4px; padding-bottom: .04em; }
+html.js:not(.hx-go) .hx-h1 .ln > span { transform: translateY(110%); }
+html.js:not(.hx-go) .hx-eyebrow, html.js:not(.hx-go) .hx-lede, html.js:not(.hx-go) .hx-cta { opacity: 0; }
+html.hx-go .hx-bg img { animation: hx-settle 2.6s cubic-bezier(.2,.7,.2,1) both; }
+html.hx-go .hx-eyebrow { animation: hx-track .9s var(--ease) .05s both; }
+html.hx-go .hx-h1 .ln > span { animation: hx-rise 1s cubic-bezier(.19,1,.22,1) both; }
+html.hx-go .hx-h1 .ln:nth-child(1) > span { animation-delay: .15s; }
+html.hx-go .hx-h1 .ln:nth-child(2) > span { animation-delay: .28s; }
+html.hx-go .hx-h1 .ln:nth-child(3) > span { animation-delay: .41s; }
+html.hx-go .hx-h1 em { animation: hx-sweep .8s var(--ease) 1.05s both; }
+html.hx-go .hx-lede { animation: hx-fade .8s var(--ease) .75s both; }
+html.hx-go .hx-cta { animation: hx-fade .8s var(--ease) .9s both; }
+@keyframes hx-rise { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes hx-sweep { from { background-size: 0% 4px; } to { background-size: 100% 4px; } }
+@keyframes hx-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes hx-track { from { opacity: 0; letter-spacing: .5em; } to { opacity: 1; letter-spacing: .22em; } }
+@keyframes hx-settle { from { transform: scale(1.1); } to { transform: scale(1); } }
