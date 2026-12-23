@@ -1212,3 +1212,44 @@ html.hx-go .hx-cta { animation: hx-fade .8s var(--ease) .9s both; }
 @keyframes hx-fade { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes hx-track { from { opacity: 0; letter-spacing: .5em; } to { opacity: 1; letter-spacing: .22em; } }
 @keyframes hx-settle { from { transform: scale(1.1); } to { transform: scale(1); } }
+
+/* Revision 6.2: inner pages get the home page's big-firm hero. The page photo becomes a full-bleed
+   background under a navy gradient, white type, gold and ghost buttons (.hero2--photo). About uses
+   the same dark band without a photo (.hero2--dark). Privacy and Terms keep the plain light hero. */
+.hero2--photo, .hero2--dark { position: relative; isolation: isolate; overflow: hidden; background: var(--navy); color: #fff; }
+.hero2--dark { background: radial-gradient(120% 140% at 85% 0%, #123A5A 0%, var(--navy) 55%, #071B2C 100%); }
+.hero2--photo > .hero-media { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0 !important; z-index: -1; }
+.hero2--photo .hero-media .media { position: absolute; inset: 0; aspect-ratio: auto !important; max-height: none !important; height: 100%; border: 0 !important; border-radius: 0; box-shadow: none; }
+.hero2--photo .hero-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.7) contrast(1.05); }
+.hero2--photo .hero-media .media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(7,27,44,.95) 0%, rgba(8,33,54,.88) 45%, rgba(10,43,68,.62) 78%, rgba(10,43,68,.45) 100%); }
+.hero2--photo h1, .hero2--dark h1 { color: #fff; }
+.hero2--photo .eyebrow, .hero2--dark .eyebrow { color: var(--gold-light); letter-spacing: .2em; }
+.hero2--photo .hero-lede, .hero2--photo .answer-more, .hero2--dark .hero-lede, .hero2--dark .answer-more { color: #D3DEE8; }
+.hero2--photo .proof-line, .hero2--dark .proof-line, .hero2--photo .updated, .hero2--dark .updated { color: rgba(255,255,255,.72); }
+.hero2--photo .proof-line .icon, .hero2--dark .proof-line .icon { color: var(--gold-light); }
+.hero2--photo a:not(.btn), .hero2--dark a:not(.btn) { color: var(--gold-light); }
+.hero2--photo .btn-primary, .hero2--dark .btn-primary { background: var(--gold); border-color: var(--gold); color: #10202E; box-shadow: none; }
+.hero2--photo .btn-primary:hover, .hero2--dark .btn-primary:hover { background: #DDAA45; border-color: #DDAA45; color: #10202E; }
+.hero2--photo .btn-navy, .hero2--dark .btn-navy { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.45); }
+.hero2--photo .btn-navy:hover, .hero2--dark .btn-navy:hover { background: rgba(255,255,255,.08); border-color: #fff; color: #fff; }
+.hero2--dark .owner-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.14); }
+.hero2--photo .hero-chips li, .hero2--dark .hero-chips li { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); color: #fff; }
+@media (max-width: 959px) {
+  .hero2--photo .hero-media .media::after { background: linear-gradient(180deg, rgba(7,27,44,.9) 0%, rgba(10,43,68,.84) 60%, rgba(7,27,44,.94) 100%); }
+  .hero2--photo, .hero2--dark { padding-top: calc(var(--hero-top) + 16px); }
+}
+@media (min-width: 960px) {
+  .hero2--photo { padding-top: 0; }
+  .hero2--photo .hero2-layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "eyebrow" "title" "lede" "more" "cta" "proof"; grid-template-rows: none; min-height: 0; padding-top: clamp(72px, 8vw, 120px); padding-bottom: clamp(96px, 9vw, 140px); }
+  .hero2--photo .hero2-layout > *, .hero2--photo .hero2-main > *, .hero2--photo .hero2-rest > * { max-width: 46rem; }
+  .hero2--photo h1 { font-size: clamp(2.5rem, 1.4rem + 2.6vw, 3.75rem); line-height: 1.06; max-width: 20ch !important; }
+  .hero2--dark .hero2-layout { min-height: 0; padding-top: clamp(56px, 6vw, 96px); padding-bottom: clamp(72px, 7vw, 112px); }
+  .hero2--dark { padding-top: 0; }
+}
+/* Entrance: copy rises in, photo settles. Same trigger as the home headline (.hx-go from intro.js) */
+html.js:not(.hx-go) :is(.hero2--photo, .hero2--dark) :is(.hero2-main > :not(.hero-media), .hero2-rest, .hero2-side) { opacity: 0; }
+html.hx-go .hero2--photo .hero-media img { animation: hx-settle 2.4s cubic-bezier(.2,.7,.2,1) both; }
+html.hx-go .hero2--photo .eyebrow, html.hx-go .hero2--dark .eyebrow { animation: hx-track .9s var(--ease) .05s both; }
+html.hx-go .hero2--photo h1, html.hx-go .hero2--dark h1 { animation: hx-fade .9s var(--ease) .15s both; }
+html.hx-go .hero2--photo .hero-lede, html.hx-go .hero2--dark .hero-lede, html.hx-go .hero2--photo .hero2-rest, html.hx-go .hero2--dark .hero2-rest, html.hx-go .hero2--dark .hero2-side { animation: hx-fade .9s var(--ease) .35s both; }
+html.hx-go .hero2--photo .hero2-cta, html.hx-go .hero2--dark .hero2-cta { animation: hx-fade .9s var(--ease) .5s both; }
